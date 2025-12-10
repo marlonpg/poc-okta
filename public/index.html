@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Okta POC</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        .user-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Okta POC Frontend</h1>
+    <div id="app">
+        <p>Loading...</p>
+    </div>
+
+    <script>
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/user');
+                if (response.ok) {
+                    const user = await response.json();
+                    showUserInfo(user);
+                } else {
+                    showLogin();
+                }
+            } catch (error) {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('app').innerHTML = `
+                <p>Please log in to continue</p>
+                <a href="/login" class="btn">Login with Okta</a>
+            `;
+        }
+
+        function showUserInfo(user) {
+            document.getElementById('app').innerHTML = `
+                <div class="user-info">
+                    <h3>Welcome, ${user.name}!</h3>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Username:</strong> ${user.preferred_username}</p>
+                </div>
+                <a href="/profile" class="btn">View Full Profile</a>
+                <a href="/logout" class="btn" style="background: #dc3545; margin-left: 10px;">Logout</a>
+            `;
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>
