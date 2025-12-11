@@ -41,3 +41,70 @@ AUTH0_CLIENT_ID=your-client-id
 SESSION_SECRET=random-secret-string
 PORT=3000
 ```
+
+## Auth0 API Examples (Direct Authentication)
+
+### 1. User Registration
+```bash
+curl -X POST https://YOUR_DOMAIN.auth0.com/dbconnections/signup \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_id": "YOUR_CLIENT_ID",
+    "email": "user@example.com",
+    "password": "SecurePass123!",
+    "connection": "Username-Password-Authentication"
+  }'
+```
+
+### 2. Login (Get Access Token)
+```bash
+curl -X POST https://YOUR_DOMAIN.auth0.com/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "grant_type": "password",
+    "username": "user@example.com",
+    "password": "SecurePass123!",
+    "client_id": "YOUR_CLIENT_ID",
+    "scope": "openid profile email"
+  }'
+```
+
+### 3. Get User Profile
+```bash
+curl -X GET https://YOUR_DOMAIN.auth0.com/userinfo \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+### 4. Refresh Token
+```bash
+curl -X POST https://YOUR_DOMAIN.auth0.com/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "grant_type": "refresh_token",
+    "client_id": "YOUR_CLIENT_ID",
+    "refresh_token": "YOUR_REFRESH_TOKEN"
+  }'
+```
+
+### 5. Logout (Revoke Token)
+```bash
+curl -X POST https://YOUR_DOMAIN.auth0.com/oauth/revoke \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_id": "YOUR_CLIENT_ID",
+    "token": "YOUR_ACCESS_TOKEN"
+  }'
+```
+
+### 6. Test Your Local API Endpoints
+```bash
+# Get user info (requires authentication)
+curl -X GET http://localhost:3000/api/user \
+  -H "Cookie: appSession=YOUR_SESSION_COOKIE"
+
+# Get profile (requires authentication)
+curl -X GET http://localhost:3000/profile \
+  -H "Cookie: appSession=YOUR_SESSION_COOKIE"
+```
+
+**Note**: Replace `YOUR_DOMAIN`, `YOUR_CLIENT_ID`, and tokens with your actual Auth0 values.
